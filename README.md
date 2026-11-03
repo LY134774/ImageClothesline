@@ -4,6 +4,21 @@
 
 Windows 图片收纳小工具。图片只保存在本机，不上传、不需要账号。配合现有截图软件使用，本身不负责截图。
 
+## 效果演示
+
+![图片晾衣绳操作演示：在屏幕顶部展开图片，单击复制，移开后收起](docs/images/clothesline-demo.gif)
+
+**截图或复制图片 → 自动收纳到屏幕顶部 → 需要时单击复制，再按 Ctrl+V 粘贴使用。**
+
+动图使用示例图片，展示展开、选择、复制提示和收起；截图和向其他软件粘贴的过程未在动图中录制。本工具配合现有截图软件使用，本身不负责截图。
+
+<details>
+<summary>查看静态效果图</summary>
+
+![图片晾衣绳静态效果：示例图片集中挂在屏幕顶部](docs/images/clothesline-overview.png)
+
+</details>
+
 ## 下载和打开
 
 **[下载 v0.1.3 Windows 免安装版（ZIP）](https://github.com/LY134774/ImageClothesline/releases/download/v0.1.3/ImageClothesline-v0.1.3-win-x64.zip)** · [版本说明](https://github.com/LY134774/ImageClothesline/releases/tag/v0.1.3)
