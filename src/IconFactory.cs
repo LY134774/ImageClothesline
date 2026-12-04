@@ -7,23 +7,61 @@ namespace ImageClothesline {
  public static class IconFactory {
   public static Bitmap DrawBitmap(int size){
    var bitmap=new Bitmap(size,size,System.Drawing.Imaging.PixelFormat.Format32bppArgb);
-   using(var g=Graphics.FromImage(bitmap)){
-    g.SmoothingMode=SmoothingMode.AntiAlias;g.Clear(Color.Transparent);g.ScaleTransform(size/32f,size/32f);
-    using(var pen=new Pen(Color.FromArgb(35,35,40),1.7f)){pen.StartCap=pen.EndCap=LineCap.Round;g.DrawBezier(pen,2,5,11,10,22,10,30,5);}
-    var saved=g.Save();g.TranslateTransform(14,10);g.RotateTransform(-7);
-    using(var shadow=new SolidBrush(Color.FromArgb(38,25,30,40)))g.FillRectangle(shadow,-10.2f,1.2f,21,19.5f);
-    using(var paper=new SolidBrush(Color.White))g.FillRectangle(paper,-11,0,21,19.5f);
-    using(var border=new Pen(Color.FromArgb(75,79,88),.7f))g.DrawRectangle(border,-11,0,21,19.5f);
-    using(var sky=new SolidBrush(Color.FromArgb(217,235,245)))g.FillRectangle(sky,-8.5f,2.5f,16,12);
-    using(var hill=new SolidBrush(Color.FromArgb(113,162,148)))g.FillPolygon(hill,new[]{new PointF(-8.5f,14.5f),new PointF(-8.5f,10),new PointF(-3,5.5f),new PointF(2,10.5f),new PointF(5,8),new PointF(7.5f,10.5f),new PointF(7.5f,14.5f)});
-    using(var sun=new SolidBrush(Color.FromArgb(248,201,101)))g.FillEllipse(sun,2,4,3,3);
-    g.Restore(saved);
-    using(var peg=new Pen(Color.FromArgb(143,149,161),2.1f)){peg.StartCap=peg.EndCap=LineCap.Round;g.DrawLine(peg,13,7,13,12);}
-    var star=new PointF[10];for(int i=0;i<10;i++){double a=-Math.PI/2+i*Math.PI/5;float radius=i%2==0?4.5f:2.1f;star[i]=new PointF(26+(float)Math.Cos(a)*radius,7+(float)Math.Sin(a)*radius);}
-    using(var fill=new LinearGradientBrush(new PointF(23,3),new PointF(29,11),Color.FromArgb(255,213,103),Color.FromArgb(245,155,146)))g.FillPolygon(fill,star);
-    using(var edge=new Pen(Color.FromArgb(184,123,66),.55f))g.DrawPolygon(edge,star);
+   using(var graphics=Graphics.FromImage(bitmap))
+   using(var green=new SolidBrush(Color.FromArgb(20,86,75)))
+   using(var cream=new SolidBrush(Color.FromArgb(255,249,233)))
+   using(var clip=new SolidBrush(Color.FromArgb(215,236,161)))
+   using(var background=new GraphicsPath())
+   using(var rail=new GraphicsPath())
+   using(var peg=new GraphicsPath())
+   using(var photo=new GraphicsPath(FillMode.Alternate)){
+    graphics.SmoothingMode=SmoothingMode.AntiAlias;
+    graphics.Clear(Color.Transparent);
+    graphics.ScaleTransform(size/256f,size/256f);
+    AddRoundedRectangle(background,3,3,250,250,58);
+    graphics.FillPath(green,background);
+
+    // Below 32 px, widen the rail and simplify the landscape so both remain visible.
+    bool small=size<32;
+    if(small){
+     AddRoundedRectangle(peg,140,56,30,64,12);
+     AddRoundedRectangle(rail,36,48,184,28,14);
+     AddRoundedRectangle(photo,56,103,144,111,17);
+     photo.AddPolygon(new[]{
+      new Point(84,130),new Point(84,184),new Point(122,151),
+      new Point(143,166),new Point(172,144),new Point(172,130)});
+    }else{
+     AddRoundedRectangle(peg,141,56,24,64,12);
+     AddRoundedRectangle(rail,43,50,170,24,12);
+     AddRoundedRectangle(photo,62,102,132,109,16);
+     photo.StartFigure();
+     photo.AddArc(87,125,8,8,180,90);
+     photo.AddArc(161,125,8,8,270,90);
+     photo.AddLine(169,129,169,147);
+     photo.AddLine(169,147,140,170);
+     photo.AddLine(140,170,120,154);
+     photo.AddLine(120,154,87,185);
+     photo.CloseFigure();
+    }
+    graphics.FillPath(clip,peg);
+    graphics.FillPath(cream,rail);
+
+    int centerY=small?153:152;
+    graphics.TranslateTransform(128,centerY);
+    graphics.RotateTransform(-10);
+    graphics.TranslateTransform(-128,-centerY);
+    graphics.FillPath(cream,photo);
    }
    return bitmap;
+  }
+  static void AddRoundedRectangle(GraphicsPath path,int x,int y,int width,int height,int radius){
+   int diameter=radius*2;
+   path.StartFigure();
+   path.AddArc(x,y,diameter,diameter,180,90);
+   path.AddArc(x+width-diameter,y,diameter,diameter,270,90);
+   path.AddArc(x+width-diameter,y+height-diameter,diameter,diameter,0,90);
+   path.AddArc(x,y+height-diameter,diameter,diameter,90,90);
+   path.CloseFigure();
   }
   static Icon CreateIcon(int size){using(var bitmap=DrawBitmap(size)){IntPtr handle=bitmap.GetHicon();try{using(var borrowed=Icon.FromHandle(handle))return (Icon)borrowed.Clone();}finally{Native.DestroyIcon(handle);}}}
   public static Icon TrayIcon(){return CreateIcon(32);}
