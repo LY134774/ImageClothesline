@@ -21,7 +21,7 @@ Windows 图片收纳小工具。图片只保存在本机，不上传、不需要
 
 ## 下载和打开
 
-**[下载 v0.1.3 Windows 免安装版（ZIP）](https://github.com/LY134774/ImageClothesline/releases/download/v0.1.3/ImageClothesline-v0.1.3-win-x64.zip)** · [版本说明](https://github.com/LY134774/ImageClothesline/releases/tag/v0.1.3)
+**[下载 v0.1.4 Windows 免安装版（ZIP）](https://github.com/LY134774/ImageClothesline/releases/download/v0.1.4/ImageClothesline-v0.1.4-win-x64.zip)** · [版本说明](https://github.com/LY134774/ImageClothesline/releases/tag/v0.1.4)
 
 1. 下载 ZIP，完整解压到一个固定文件夹。
 2. 双击 **ImageClothesline.exe**，保留旁边的 **ImageClothesline.exe.config**。
@@ -32,6 +32,10 @@ Windows 图片收纳小工具。图片只保存在本机，不上传、不需要
 - 面向 Windows 10 / Windows 11 **64 位电脑**，需要 **.NET Framework 4.8**。
 - 当前已在 Windows 10 验证；Windows 11 和其他屏幕缩放仍待实测。
 - 当前版本尚未做软件数字签名，Windows 可能显示安全提示。请核对下载来源，不要关闭系统安全防护。
+
+## v0.1.4 更新
+
+- 更换「挂在顶上」图标，应用程序文件、窗口和 Windows 托盘统一使用新版。
 
 ## v0.1.3 更新
 
@@ -115,6 +119,6 @@ src\build.cmd
 tests\run-tests.cmd --ui --native-recycle --startup
 ```
 
-构建结果在 `src/bin`。本轮完整回归 102 项检查通过；用户已确认真实微信操作及重开后正常。此前点击专项连续 10 轮（20 次）通过。UI 测试会操作测试窗口和鼠标，回收站测试仅处理生成的样例，请先退出正在运行的程序再执行。
+构建结果在 `src/bin`。v0.1.3 完整回归 102 项检查通过；用户已确认真实微信操作及重开后正常。此前点击专项连续 10 轮（20 次）通过。UI 测试会操作测试窗口和鼠标，回收站测试仅处理生成的样例，请先退出正在运行的程序再执行。
 
 </details>
